@@ -35,3 +35,9 @@ sistema-de-gestion-fernando-books-go/
 ├── go.mod                  # Definición del módulo y dependencias en Go
 ├── main.go                 # Punto de entrada y configuración del servidor HTTP (puerto 8008)
 └── README.md               # Documentación del proyecto
+
+
+link videos youtube:
+TRABAJO AUTONOMO 1 PROGRAMACION ORIENTADA A OBJETOS: https://www.youtube.com/watch?v=LIXQ9s7UYXI
+TRABAJO AUTONOMO 2 PROGRAMACION ORIENTADA A OBJETO: https://www.youtube.com/watch?v=wGvtPJBwduM
+Evaluación en Contacto con el Docente PROGRAMACION ORIENTADA A OBJETOS: https://www.youtube.com/watch?v=dIRKqL5oMjw
