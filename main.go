@@ -7,6 +7,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/fernandomesa161/sistema-de-gestion-fernando-books-go/api"
 	"github.com/fernandomesa161/sistema-de-gestion-fernando-books-go/models"
 	"github.com/fernandomesa161/sistema-de-gestion-fernando-books-go/repository"
 )
@@ -21,6 +22,11 @@ func main() {
 	l2, _ := models.NewLibro(2, "Redes de Computadoras", "Andrew S. Tanenbaum")
 	_ = sistema.AgregarLibro(l1)
 	_ = sistema.AgregarLibro(l2)
+
+	// Inicia la API REST con los 9 servicios web compartiendo la misma instancia del sistema
+	servidorAPI := api.NewHandler(sistema)
+	go servidorAPI.IniciarServidor(":8008")
+	fmt.Println("API REST activa en http://localhost:8008/api/libros")
 
 	for {
 		fmt.Println("\n==========================================")
@@ -76,7 +82,7 @@ func main() {
 				if !l.EstaDisponible() {
 					estado = "Prestado"
 				}
-				fmt.Printf("[ID: %d] %s | Estado: %s\n", l.GetID(), l.GetTitulo(), estado)
+				fmt.Printf("[ID: %d] %s - %s | Estado: %s\n", l.GetID(), l.GetTitulo(), l.GetAutor(), estado)
 			}
 
 		case "3":
@@ -92,8 +98,8 @@ func main() {
 			if err != nil {
 				fmt.Println("Aviso:", err)
 			} else {
-				fmt.Printf("Encontrado -> ID: %d | Título: %s | Disponible: %v\n",
-					libro.GetID(), libro.GetTitulo(), libro.EstaDisponible())
+				fmt.Printf("Encontrado -> ID: %d | Título: %s | Autor: %s | Disponible: %v\n",
+					libro.GetID(), libro.GetTitulo(), libro.GetAutor(), libro.EstaDisponible())
 			}
 
 		case "4":
